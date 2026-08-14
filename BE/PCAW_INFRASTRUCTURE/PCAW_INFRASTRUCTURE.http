@@ -1,0 +1,6 @@
+@PCAW_INFRASTRUCTURE_HostAddress = http://localhost:5173
+
+GET {{PCAW_INFRASTRUCTURE_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###
