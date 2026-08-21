@@ -1,12 +1,16 @@
 # .NET
 **/bin/
 **/obj/
-
+# Secrets — ignore tất cả appsettings theo môi trường
+**/appsettings.Development.json
+**/appsettings.Local.json
+**/appsettings.Production.json
+!**/appsettings.Production.json.example
 # Visual Studio
 .vs/
 *.user
 *.suo
-
+**/DatabaseConnect.txt
 # Next.js
 **/.next/
 **/node_modules/
