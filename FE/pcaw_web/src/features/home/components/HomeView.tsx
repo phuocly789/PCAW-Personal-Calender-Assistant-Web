@@ -11,6 +11,7 @@ import { useCategories, resolveCategoryColor, resolveCategoryLabel } from '@/fea
 import { alpha } from '@mui/material/styles'
 import TimeBreakdownBar from '@/features/calendar/components/TimeBreakdownBar'
 import AccountMenu from '@/features/auth/components/AccountMenu'
+import GuideDialog from '@/features/guide/components/GuideDialog'
 import AppLogo from '@/components/icons/AppLogo'
 import GoogleLoginButton from '@/components/GoogleLoginButton'
 import StatTile from '@/features/home/components/StatTile'
@@ -34,6 +35,7 @@ import InsightsOutlinedIcon from '@mui/icons-material/InsightsOutlined'
 import EventBusyOutlinedIcon from '@mui/icons-material/EventBusyOutlined'
 import ScheduleOutlinedIcon from '@mui/icons-material/ScheduleOutlined'
 import TableChartOutlinedIcon from '@mui/icons-material/TableChartOutlined'
+import HelpOutlineOutlinedIcon from '@mui/icons-material/HelpOutlineOutlined'
 
 const FEEDBACK_MESSAGES: Record<string, { severity: 'success' | 'error'; text: string }> = {
     sync_success: { severity: 'success', text: 'Đồng bộ tài khoản Google thành công.' },
@@ -63,6 +65,7 @@ export default function HomeView() {
     const [user, setUser] = useState<any>(null)
     const [loading, setLoading] = useState(true)
     const [feedbackDismissed, setFeedbackDismissed] = useState(false)
+    const [guideOpen, setGuideOpen] = useState(false)
     const searchParams = useSearchParams()
 
     useEffect(() => {
@@ -79,6 +82,16 @@ export default function HomeView() {
                 if (user) {
                     const response = await api.get('/Auth/me')
                     setUser((prev: any) => ({ ...prev, ...response.data }))
+
+                    const guideKey = `pcaw_guide_seen_v1:${user.id}`
+                    try {
+                        if (!window.localStorage.getItem(guideKey)) {
+                            setGuideOpen(true)
+                            window.localStorage.setItem(guideKey, '1')
+                        }
+                    } catch {
+                        // localStorage có thể bị chặn (chế độ riêng tư) — bỏ qua, chỉ là tiện ích UX
+                    }
                 }
             } catch (error) {
                 console.error('Error:', error)
@@ -322,6 +335,23 @@ export default function HomeView() {
                     >
                         <TableChartOutlinedIcon />
                     </IconButton>
+                    <Button
+                        onClick={() => setGuideOpen(true)}
+                        variant="outlined"
+                        size="small"
+                        startIcon={<HelpOutlineOutlinedIcon fontSize="small" />}
+                        sx={{ mr: 2, display: { xs: 'none', sm: 'inline-flex' } }}
+                    >
+                        Hướng dẫn sử dụng
+                    </Button>
+                    <IconButton
+                        onClick={() => setGuideOpen(true)}
+                        title="Hướng dẫn sử dụng"
+                        color="primary"
+                        sx={{ mr: 1, display: { xs: 'inline-flex', sm: 'none' } }}
+                    >
+                        <HelpOutlineOutlinedIcon />
+                    </IconButton>
                     <AccountMenu
                         email={user.email}
                         avatarUrl={user?.user_metadata?.avatar_url ?? user?.user_metadata?.picture}
@@ -488,6 +518,8 @@ export default function HomeView() {
                     </Grid>
                 </Stack>
             </Container>
+
+            <GuideDialog open={guideOpen} onClose={() => setGuideOpen(false)} />
         </Box>
     )
 }

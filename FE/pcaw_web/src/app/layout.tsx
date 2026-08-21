@@ -15,9 +15,37 @@ const geistMono = Geist_Mono({
   subsets: ["latin"],
 });
 
+const siteUrl = "https://pcaw.lmp.id.vn";
+const siteDescription =
+  "Trợ lý quản lý lịch cá nhân qua Discord — tạo và đồng bộ lịch tự động với Google Calendar, Google Sheet và iPhone.";
+
 export const metadata: Metadata = {
-  title: "PCAW",
-  description: "Trợ lý quản lý lịch cá nhân qua Discord",
+  metadataBase: new URL(siteUrl),
+  title: {
+    default: "PCAW",
+    template: "%s · PCAW",
+  },
+  description: siteDescription,
+  alternates: {
+    canonical: "/",
+  },
+  robots: {
+    index: true,
+    follow: true,
+  },
+  openGraph: {
+    title: "PCAW",
+    description: siteDescription,
+    url: "/",
+    siteName: "PCAW",
+    locale: "vi_VN",
+    type: "website",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "PCAW",
+    description: siteDescription,
+  },
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
