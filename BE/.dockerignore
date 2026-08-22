@@ -1,0 +1,11 @@
+**/bin/
+**/obj/
+**/.vs/
+**/*.user
+
+# Never bake local/dev secrets into the image
+**/appsettings.Development.json
+**/appsettings.Local.json
+**/appsettings.Production.json
+
+**/*.http

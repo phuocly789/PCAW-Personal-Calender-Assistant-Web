@@ -1,0 +1,16 @@
+services:
+  pcaw-api:
+    image: ghcr.io/phuocly789/pcaw-api:latest
+    container_name: pcaw-api
+    restart: unless-stopped
+    env_file:
+      - .env
+    # Bind to loopback only — Nginx on the VPS reverse-proxies + terminates TLS.
+    # The app itself is never directly reachable from the internet.
+    ports:
+      - "127.0.0.1:5095:8080"
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "3"
