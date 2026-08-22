@@ -13,6 +13,7 @@ import TimeBreakdownBar from '@/features/calendar/components/TimeBreakdownBar'
 import AccountMenu from '@/features/auth/components/AccountMenu'
 import GuideDialog from '@/features/guide/components/GuideDialog'
 import WelcomeSplash from '@/features/guide/components/WelcomeSplash'
+import JoinDiscordDialog from '@/features/guide/components/JoinDiscordDialog'
 import AppFooter from '@/components/AppFooter'
 import AppLogo from '@/components/icons/AppLogo'
 import GoogleLoginButton from '@/components/GoogleLoginButton'
@@ -70,6 +71,7 @@ export default function HomeView() {
     const [welcomeOpen, setWelcomeOpen] = useState(false)
     const [guideOpen, setGuideOpen] = useState(false)
     const searchParams = useSearchParams()
+    const [joinDiscordOpen, setJoinDiscordOpen] = useState(() => !!searchParams.get('discord_link_success'))
 
     useEffect(() => {
         const loadUser = async () => {
@@ -532,6 +534,7 @@ export default function HomeView() {
                 }}
             />
             <GuideDialog open={guideOpen} onClose={() => setGuideOpen(false)} />
+            <JoinDiscordDialog open={joinDiscordOpen} onClose={() => setJoinDiscordOpen(false)} />
         </Box>
     )
 }
