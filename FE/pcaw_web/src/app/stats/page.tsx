@@ -37,6 +37,7 @@ import TableContainer from '@mui/material/TableContainer'
 import Paper from '@mui/material/Paper'
 import ArrowBackIcon from '@mui/icons-material/ArrowBack'
 import AppLogo from '@/components/icons/AppLogo'
+import AppFooter from '@/components/AppFooter'
 
 type PresetKey = '7d' | '30d' | 'month' | 'custom'
 
@@ -128,7 +129,7 @@ export default function StatsPage() {
     const avgHoursPerDay = data ? Math.round((data.totalHours / dayCount) * 10) / 10 : 0
 
     return (
-        <Box sx={{ minHeight: '100vh', bgcolor: 'grey.50' }}>
+        <Box sx={{ minHeight: '100vh', bgcolor: 'grey.50', display: 'flex', flexDirection: 'column' }}>
             <AppBar
                 position="static"
                 color="default"
@@ -148,7 +149,7 @@ export default function StatsPage() {
                 </Toolbar>
             </AppBar>
 
-            <Container maxWidth="md" sx={{ py: 4 }}>
+            <Container maxWidth="md" sx={{ py: 4, flex: 1 }}>
                 <Stack spacing={3}>
                     <Stack
                         direction={{ xs: 'column', sm: 'row' }}
@@ -405,6 +406,8 @@ export default function StatsPage() {
                     )}
                 </Stack>
             </Container>
+
+            <AppFooter />
         </Box>
     )
 }

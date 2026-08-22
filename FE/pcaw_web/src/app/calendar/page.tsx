@@ -31,6 +31,7 @@ import ChevronLeftIcon from '@mui/icons-material/ChevronLeft'
 import ChevronRightIcon from '@mui/icons-material/ChevronRight'
 import VideocamOutlinedIcon from '@mui/icons-material/VideocamOutlined'
 import AppLogo from '@/components/icons/AppLogo'
+import AppFooter from '@/components/AppFooter'
 
 const VIEW_OPTIONS: { value: CalendarView; label: string }[] = [
     { value: 'month-grid', label: 'Tháng' },
@@ -184,7 +185,7 @@ export default function CalendarPage() {
     const events = data ?? []
 
     return (
-        <Box sx={{ minHeight: '100vh', bgcolor: 'grey.50' }}>
+        <Box sx={{ minHeight: '100vh', bgcolor: 'grey.50', display: 'flex', flexDirection: 'column' }}>
             <AppBar
                 position="static"
                 color="default"
@@ -208,7 +209,7 @@ export default function CalendarPage() {
                 </Toolbar>
             </AppBar>
 
-            <Container maxWidth="lg" sx={{ py: 3 }}>
+            <Container maxWidth="lg" sx={{ py: 3, flex: 1 }}>
                 <Stack
                     direction={{ xs: 'column', sm: 'row' }}
                     spacing={1.5}
@@ -319,6 +320,8 @@ export default function CalendarPage() {
                     )}
                 </Box>
             </Container>
+
+            <AppFooter />
 
             <EventFormDialog
                 open={formOpen}

@@ -12,6 +12,8 @@ import { alpha } from '@mui/material/styles'
 import TimeBreakdownBar from '@/features/calendar/components/TimeBreakdownBar'
 import AccountMenu from '@/features/auth/components/AccountMenu'
 import GuideDialog from '@/features/guide/components/GuideDialog'
+import WelcomeSplash from '@/features/guide/components/WelcomeSplash'
+import AppFooter from '@/components/AppFooter'
 import AppLogo from '@/components/icons/AppLogo'
 import GoogleLoginButton from '@/components/GoogleLoginButton'
 import StatTile from '@/features/home/components/StatTile'
@@ -65,6 +67,7 @@ export default function HomeView() {
     const [user, setUser] = useState<any>(null)
     const [loading, setLoading] = useState(true)
     const [feedbackDismissed, setFeedbackDismissed] = useState(false)
+    const [welcomeOpen, setWelcomeOpen] = useState(false)
     const [guideOpen, setGuideOpen] = useState(false)
     const searchParams = useSearchParams()
 
@@ -86,7 +89,7 @@ export default function HomeView() {
                     const guideKey = `pcaw_guide_seen_v1:${user.id}`
                     try {
                         if (!window.localStorage.getItem(guideKey)) {
-                            setGuideOpen(true)
+                            setWelcomeOpen(true)
                             window.localStorage.setItem(guideKey, '1')
                         }
                     } catch {
@@ -286,7 +289,7 @@ export default function HomeView() {
         discordIdentity?.identity_data?.name
 
     return (
-        <Box sx={{ minHeight: '100vh', bgcolor: 'grey.50' }}>
+        <Box sx={{ minHeight: '100vh', bgcolor: 'grey.50', display: 'flex', flexDirection: 'column' }}>
             <AppBar position="static" color="default" elevation={0} sx={{ borderBottom: 1, borderColor: 'divider' }}>
                 <Toolbar>
                     <Box
@@ -365,7 +368,7 @@ export default function HomeView() {
 
             <UpcomingTicker events={upcomingEvents ?? []} />
 
-            <Container maxWidth="lg" sx={{ py: 4, px: { xs: 2, sm: 3 } }}>
+            <Container maxWidth="lg" sx={{ py: 4, px: { xs: 2, sm: 3 }, flex: 1 }}>
                 <Stack spacing={3}>
                     {feedback && !feedbackDismissed && (
                         <Alert severity={feedback.severity} onClose={() => setFeedbackDismissed(true)}>
@@ -519,6 +522,15 @@ export default function HomeView() {
                 </Stack>
             </Container>
 
+            <AppFooter />
+
+            <WelcomeSplash
+                open={welcomeOpen}
+                onDone={() => {
+                    setWelcomeOpen(false)
+                    setGuideOpen(true)
+                }}
+            />
             <GuideDialog open={guideOpen} onClose={() => setGuideOpen(false)} />
         </Box>
     )

@@ -37,6 +37,7 @@ import SyncIcon from '@mui/icons-material/Sync'
 import DeleteOutlineIcon from '@mui/icons-material/DeleteOutlined'
 import TableChartOutlinedIcon from '@mui/icons-material/TableChartOutlined'
 import AppLogo from '@/components/icons/AppLogo'
+import AppFooter from '@/components/AppFooter'
 
 function formatDateTime(iso?: string | null) {
     if (!iso) return 'Chưa đồng bộ lần nào'
@@ -100,7 +101,7 @@ export default function SheetsPage() {
     }
 
     return (
-        <Box sx={{ minHeight: '100vh', bgcolor: 'grey.50' }}>
+        <Box sx={{ minHeight: '100vh', bgcolor: 'grey.50', display: 'flex', flexDirection: 'column' }}>
             <AppBar position="static" color="default" elevation={0} sx={{ borderBottom: 1, borderColor: 'divider' }}>
                 <Toolbar>
                     <IconButton component={Link} href="/" title="Về trang chủ" sx={{ mr: 1 }}>
@@ -126,7 +127,7 @@ export default function SheetsPage() {
                 </Toolbar>
             </AppBar>
 
-            <Container maxWidth="md" sx={{ py: 4 }}>
+            <Container maxWidth="md" sx={{ py: 4, flex: 1 }}>
                 <Typography variant="body2" color="text.secondary" sx={{ mb: 3 }}>
                     Tạo sheet trên Google Drive của chính bạn theo mẫu ứng với từng loại — điền dữ liệu vào
                     sheet rồi bấm &quot;Đồng bộ&quot; để tự động tạo/cập nhật sự kiện tương ứng trên Calendar.
@@ -211,6 +212,8 @@ export default function SheetsPage() {
                     </Paper>
                 )}
             </Container>
+
+            <AppFooter />
 
             <Dialog open={createOpen} onClose={() => setCreateOpen(false)} fullWidth maxWidth="xs">
                 <DialogTitle sx={{ fontWeight: 700 }}>Tạo sheet mới</DialogTitle>
