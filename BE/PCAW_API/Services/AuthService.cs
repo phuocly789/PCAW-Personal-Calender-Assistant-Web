@@ -157,8 +157,7 @@ public class AuthService : IAuthService
         }
         catch (Exception ex)
         {
-            // Gợi ý: Hãy thêm dòng log này để dễ soi lỗi nếu còn phát sinh:
-            // Console.WriteLine($"Sync Error: {ex.Message} - {ex.StackTrace}");
+            Console.WriteLine($"[GoogleSyncRequest] Error: {ex.Message}\n{ex.StackTrace}");
 
             return new ObjectResult(new { Success = false, Message = ex.Message })
             {
@@ -225,6 +224,8 @@ public class AuthService : IAuthService
         }
         catch (Exception ex)
         {
+            Console.WriteLine($"[DiscordSyncRequest] Error: {ex.Message}\n{ex.StackTrace}");
+
             return new ObjectResult(new { Success = false, Message = ex.Message })
             {
                 StatusCode = StatusCodes.Status500InternalServerError,
