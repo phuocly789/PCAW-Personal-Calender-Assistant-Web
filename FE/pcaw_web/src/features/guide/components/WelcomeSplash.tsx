@@ -125,8 +125,19 @@ export default function WelcomeSplash({ open, onDone }: WelcomeSplashProps) {
                     }}
                 />
                 <Box sx={{ position: 'relative', textAlign: 'center', px: 3, zIndex: 1 }}>
-                    <Box sx={{ display: 'flex', justifyContent: 'center', mb: 3, filter: 'brightness(0) invert(1)' }}>
-                        <AppLogo height={48} />
+                    <Box sx={{ display: 'flex', justifyContent: 'center', mb: 3 }}>
+                        <Box
+                            sx={{
+                                bgcolor: '#fff',
+                                borderRadius: 3,
+                                px: 2.5,
+                                py: 1.5,
+                                display: 'flex',
+                                boxShadow: '0 8px 24px rgba(0,0,0,0.15)',
+                            }}
+                        >
+                            <AppLogo height={40} />
+                        </Box>
                     </Box>
                     <Typography
                         variant="h3"
